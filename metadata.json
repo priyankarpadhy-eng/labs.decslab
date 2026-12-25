@@ -1,0 +1,6 @@
+{
+  "name": "Decslab",
+  "description": "Independent app and software development lab at labs.decslab.in. We build things.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
