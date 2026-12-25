@@ -3,59 +3,55 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
-import { Layout, type RoutePath } from './components/Layout';
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
 import { SupportPage } from './pages/SupportPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
-const ROUTE_TITLES: Record<RoutePath, string> = {
+const ROUTE_TITLES: Record<string, string> = {
   '/': 'labs.decslab — We build things.',
   '/privacy': 'Privacy Policy — labs.decslab',
   '/terms': 'Terms of Service — labs.decslab',
   '/support': 'Support — labs.decslab',
 };
 
-function normalizePath(pathname: string): RoutePath {
-  const cleaned = pathname.replace(/\/+$/, '') || '/';
-  if (cleaned === '/privacy' || cleaned === '/privacy-policy') return '/privacy';
-  if (cleaned === '/terms' || cleaned === '/terms-of-service') return '/terms';
-  if (cleaned === '/support' || cleaned === '/contact') return '/support';
-  return '/';
+function RouteMetaSync() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    const normalized = pathname.replace(/\/+$/, '') || '/';
+    document.title = ROUTE_TITLES[normalized] ?? 'Page Not Found — labs.decslab';
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [pathname, hash]);
+
+  return null;
 }
 
 export default function App() {
-  const [currentPath, setCurrentPath] = useState<RoutePath>(() =>
-    normalizePath(window.location.pathname)
-  );
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname));
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
-  useEffect(() => {
-    document.title = ROUTE_TITLES[currentPath];
-  }, [currentPath]);
-
-  const navigate = (path: RoutePath) => {
-    if (path !== currentPath) {
-      window.history.pushState({}, '', path);
-      setCurrentPath(path);
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <Layout currentPath={currentPath} onNavigate={navigate}>
-      {currentPath === '/' && <HomePage onNavigate={navigate} />}
-      {currentPath === '/privacy' && <PrivacyPage onNavigate={navigate} />}
-      {currentPath === '/terms' && <TermsPage onNavigate={navigate} />}
-      {currentPath === '/support' && <SupportPage onNavigate={navigate} />}
-    </Layout>
+    <>
+      <RouteMetaSync />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path="privacy" element={<PrivacyPage />} />
+          <Route path="privacy-policy" element={<Navigate to="/privacy" replace />} />
+          <Route path="terms" element={<TermsPage />} />
+          <Route path="terms-of-service" element={<Navigate to="/terms" replace />} />
+          <Route path="support" element={<SupportPage />} />
+          <Route path="contact" element={<Navigate to="/support" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </>
   );
 }

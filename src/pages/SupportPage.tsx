@@ -1,14 +1,10 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowLeft, Check, Copy, Mail } from 'lucide-react';
-import type { RoutePath } from '../components/Layout';
-
-interface SupportPageProps {
-  onNavigate: (path: RoutePath) => void;
-}
 
 const SUPPORT_EMAIL = 'dev@decslab.in';
 
-export function SupportPage({ onNavigate }: SupportPageProps) {
+export function SupportPage() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -24,14 +20,13 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
   return (
     <div className="max-w-4xl w-full mx-auto px-6 md:px-10 py-14 md:py-24 flex-1 flex flex-col justify-center">
       <div className="mb-10 pb-8 border-b border-[#E4DEF2]">
-        <button
-          type="button"
-          onClick={() => onNavigate('/')}
+        <Link
+          to="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#554F64] hover:text-[#12101A] transition-colors duration-150 mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C52FF] rounded-sm"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back to Home</span>
-        </button>
+        </Link>
 
         <h1 className="font-display text-5xl md:text-6xl font-black uppercase tracking-tight text-[#12101A] leading-none mb-3">
           Support
@@ -81,21 +76,19 @@ export function SupportPage({ onNavigate }: SupportPageProps) {
 
       <p className="mt-8 text-sm text-[#554F64]">
         Also see our{' '}
-        <button
-          type="button"
-          onClick={() => onNavigate('/privacy')}
+        <Link
+          to="/privacy"
           className="text-[#8C52FF] underline underline-offset-4 hover:text-[#6B34E8] transition-colors"
         >
           Privacy Policy
-        </button>{' '}
+        </Link>{' '}
         and{' '}
-        <button
-          type="button"
-          onClick={() => onNavigate('/terms')}
+        <Link
+          to="/terms"
           className="text-[#8C52FF] underline underline-offset-4 hover:text-[#6B34E8] transition-colors"
         >
           Terms of Service
-        </button>
+        </Link>
         .
       </p>
     </div>

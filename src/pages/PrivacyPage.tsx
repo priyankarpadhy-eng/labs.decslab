@@ -1,10 +1,5 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import type { RoutePath } from '../components/Layout';
-
-interface PrivacyPageProps {
-  onNavigate: (path: RoutePath) => void;
-}
 
 const EFFECTIVE_DATE = 'December 24, 2026';
 
@@ -22,18 +17,17 @@ const SECTIONS = [
   { id: 'contact', title: '11. Contact Us' },
 ];
 
-export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
+export function PrivacyPage() {
   return (
     <div className="max-w-6xl w-full mx-auto px-6 md:px-10 py-14 md:py-20">
       <div className="mb-10 pb-8 border-b border-[#E5E7EB]">
-        <button
-          type="button"
-          onClick={() => onNavigate('/')}
+        <Link
+          to="/"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#554F64] hover:text-[#111513] transition-colors duration-150 mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C52FF] rounded-sm"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back to Home</span>
-        </button>
+        </Link>
 
         <h1 className="font-display text-5xl md:text-6xl font-black uppercase tracking-tight text-[#111513] leading-none mb-3">
           Privacy Policy

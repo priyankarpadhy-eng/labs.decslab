@@ -1,10 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, Code2, Copy, Layers, Terminal } from 'lucide-react';
-import { DecslabLogo, type RoutePath } from '../components/Layout';
-
-interface HomePageProps {
-  onNavigate: (path: RoutePath) => void;
-}
+import { DecslabLogo } from '../components/Layout';
 
 const SUPPORT_EMAIL = 'dev@decslab.in';
 
@@ -217,13 +214,8 @@ function HeroCloudCenterpiece() {
   );
 }
 
-export function HomePage({ onNavigate }: HomePageProps) {
+export function HomePage() {
   const [copied, setCopied] = useState(false);
-
-  const handleLinkClick = (event: React.MouseEvent<HTMLAnchorElement>, path: RoutePath) => {
-    event.preventDefault();
-    onNavigate(path);
-  };
 
   const handleCopyEmail = async () => {
     try {
@@ -303,16 +295,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             {/* Brand-violet primary action seated on the cloud */}
             <div className="-mt-16 sm:-mt-20 md:-mt-24 relative z-20 flex flex-col items-center">
-              <a
-                href="/support"
-                onClick={(e) => handleLinkClick(e, '/support')}
+              <Link
+                to="/support"
                 className="group inline-flex items-center gap-4 pl-7 pr-2 py-2 rounded-full bg-[#8C52FF] text-white font-medium text-sm sm:text-base shadow-[0_14px_30px_rgba(42,22,86,0.34)] hover:bg-[#7A3EF2] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12101A] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
               >
                 <span>Get in touch</span>
                 <span className="w-10 h-10 rounded-full bg-[#12101A] text-white flex items-center justify-center transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
 

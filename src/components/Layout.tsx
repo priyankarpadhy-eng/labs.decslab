@@ -1,21 +1,14 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-
-export type RoutePath = '/' | '/privacy' | '/terms' | '/support';
 
 export const LOGO_SRC = '/assets/aistudio/Fire__1__c39497b0.png';
 
-interface LayoutProps {
-  currentPath: RoutePath;
-  onNavigate: (path: RoutePath) => void;
-  children: React.ReactNode;
-}
-
-const NAV_ITEMS: { label: string; path: RoutePath }[] = [
-  { label: 'Home', path: '/' },
-  { label: 'Privacy', path: '/privacy' },
-  { label: 'Terms', path: '/terms' },
-  { label: 'Support', path: '/support' },
+const NAV_ITEMS = [
+  { label: 'Home', to: '/', end: true },
+  { label: 'Privacy', to: '/privacy', end: false },
+  { label: 'Terms', to: '/terms', end: false },
+  { label: 'Support', to: '/support', end: false },
 ];
 
 export function DecslabLogo({ className = 'w-8 h-8' }: { className?: string }) {
@@ -32,15 +25,12 @@ export function DecslabLogo({ className = 'w-8 h-8' }: { className?: string }) {
   );
 }
 
-export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
+export function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isHome = currentPath === '/';
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
 
-  const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, path: RoutePath) => {
-    event.preventDefault();
-    setMobileMenuOpen(false);
-    onNavigate(path);
-  };
+  const closeMenu = () => setMobileMenuOpen(false);
 
   return (
     <div
@@ -58,48 +48,45 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
       >
         <div className="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between gap-8">
           {/* Zone 1: Brand lockup with uploaded DECS logo */}
-          <a
-            href="/"
-            onClick={(e) => handleNavClick(e, '/')}
+          <Link
+            to="/"
+            onClick={closeMenu}
             className="inline-flex items-center gap-2.5 text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A8FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2A1656] rounded-lg"
           >
             <DecslabLogo className="w-8 h-8" />
             <span className="font-sans text-xl font-semibold tracking-tight leading-none">
               labs.decslab
             </span>
-          </a>
+          </Link>
 
           {/* Zone 2: Clean single-line text nav links */}
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
-            {NAV_ITEMS.map((item) => {
-              const isActive = currentPath === item.path;
-              return (
-                <a
-                  key={item.path}
-                  href={item.path}
-                  onClick={(e) => handleNavClick(e, item.path)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A8FF] rounded-xs ${
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A8FF] rounded-xs ${
                     isActive
                       ? 'text-white border-[#C4A8FF]'
                       : 'text-white/80 border-transparent hover:text-white hover:border-white/50'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
           </nav>
 
           {/* Zone 3: Single primary action */}
           <div className="flex items-center gap-3 shrink-0">
-            <a
-              href="/support"
-              onClick={(e) => handleNavClick(e, '/support')}
+            <Link
+              to="/support"
               className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white border border-white/55 rounded-full hover:bg-[#8C52FF] hover:text-white hover:border-[#8C52FF] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A8FF]"
             >
               Get in touch
-            </a>
+            </Link>
 
             <button
               type="button"
@@ -121,24 +108,23 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
             aria-label="Mobile navigation"
             className="md:hidden border-t border-white/15 bg-[#12101A] px-6 py-4 flex flex-col gap-1"
           >
-            {NAV_ITEMS.map((item) => {
-              const isActive = currentPath === item.path;
-              return (
-                <a
-                  key={item.path}
-                  href={item.path}
-                  onClick={(e) => handleNavClick(e, item.path)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`py-3 px-3 text-base font-medium rounded-lg transition-colors duration-150 ${
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  `py-3 px-3 text-base font-medium rounded-lg transition-colors duration-150 ${
                     isActive
                       ? 'text-white bg-[#8C52FF]'
                       : 'text-white/90 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
             <a
               href="mailto:dev@decslab.in"
               className="mt-3 py-3 px-4 text-center text-sm font-medium text-white bg-[#8C52FF] rounded-full hover:bg-[#7A3EF2] transition-colors duration-150"
@@ -149,8 +135,10 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
         )}
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1 flex flex-col">{children}</main>
+      {/* Route Outlet */}
+      <main className="flex-1 flex flex-col">
+        <Outlet />
+      </main>
 
       {/* Quiet Footer */}
       <footer
@@ -170,27 +158,24 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a
-              href="/privacy"
-              onClick={(e) => handleNavClick(e, '/privacy')}
+            <Link
+              to="/privacy"
               className="hover:text-[#8C52FF] hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap"
             >
               Privacy Policy
-            </a>
-            <a
-              href="/terms"
-              onClick={(e) => handleNavClick(e, '/terms')}
+            </Link>
+            <Link
+              to="/terms"
               className="hover:text-[#8C52FF] hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap"
             >
               Terms of Service
-            </a>
-            <a
-              href="/support"
-              onClick={(e) => handleNavClick(e, '/support')}
+            </Link>
+            <Link
+              to="/support"
               className="hover:text-[#8C52FF] hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap"
             >
               Support
-            </a>
+            </Link>
             <a
               href="mailto:dev@decslab.in"
               className="font-mono text-xs hover:text-[#8C52FF] hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap"
